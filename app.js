@@ -7,7 +7,7 @@ const state = {
   lastResults: [],
 };
 
-const APP_VERSION = "5";
+const APP_VERSION = "6";
 
 const els = {
   dataStatus: document.querySelector("#dataStatus"),

@@ -158,18 +158,34 @@ async function loadPeopleByIds(pairs) {
     byShard.get(shard).push(Number(pair.id));
   }
 
-  const rows = [];
-  for (const [shard, ids] of byShard) {
+  const shardJobs = Array.from(byShard, ([shard, ids]) => async () => {
     const db = await loadDb(`families/${String(shard).padStart(2, "0")}.db`);
     const placeholders = ids.map(() => "?").join(", ");
-    const shardRows = queryRows(db, `
+    return queryRows(db, `
       ${personSelectSql()}
       WHERE id IN (${placeholders})
     `, ids).map((row) => ({ ...row, familyShard: shard }));
-    rows.push(...shardRows);
-  }
+  });
+
+  const rows = (await runWithConcurrency(shardJobs, 4)).flat();
 
   return rows.sort(comparePeople);
+}
+
+async function runWithConcurrency(jobs, limit) {
+  const results = new Array(jobs.length);
+  let next = 0;
+
+  async function worker() {
+    while (next < jobs.length) {
+      const index = next++;
+      results[index] = await jobs[index]();
+    }
+  }
+
+  const workers = Array.from({ length: Math.min(limit, jobs.length) }, worker);
+  await Promise.all(workers);
+  return results;
 }
 
 function personSelectSql() {
