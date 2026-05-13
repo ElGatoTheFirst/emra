@@ -7,7 +7,7 @@ const state = {
   lastResults: [],
 };
 
-const APP_VERSION = "6";
+const APP_VERSION = "7";
 
 const els = {
   dataStatus: document.querySelector("#dataStatus"),
@@ -162,6 +162,7 @@ function renderResults(response) {
           <th>Personi</th>
           <th>Prindërit</th>
           <th>Datëlindja</th>
+          <th>Vendlindja</th>
           <th>Lidhja</th>
           <th></th>
         </tr>
@@ -185,6 +186,7 @@ function renderResultRow(row) {
       </td>
       <td data-label="Prindërit">${escapeHtml(parentLine(row))}</td>
       <td data-label="Datëlindja">${escapeHtml(row.birthDate || "")}</td>
+      <td data-label="Vendlindja">${escapeHtml(row.birthPlace || "")}</td>
       <td data-label="Lidhja">${escapeHtml(relation || "")}</td>
       <td>
         <button class="family-button" type="button" data-family="1" data-person-id="${row.id}">Familja</button>
