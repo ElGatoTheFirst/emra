@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="sq">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f7faf8">
+    <title>Kërkimi i Gjendjes Civile</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="./styles.css?v=5">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">SQLite statik</p>
+          <h1>Kërkimi i Gjendjes Civile</h1>
+        </div>
+        <div class="data-pill" id="dataStatus">Duke ngarkuar të dhënat</div>
+      </header>
+
+      <section class="search-surface" aria-label="Kërkim personi">
+        <form id="searchForm" class="search-form">
+          <label>
+            <span>Emri</span>
+            <input name="first" autocomplete="off" inputmode="search" placeholder="Emer">
+          </label>
+          <label>
+            <span>Mbiemri</span>
+            <input name="last" autocomplete="off" inputmode="search" placeholder="Mbiemer">
+          </label>
+          <label>
+            <span>Atësia</span>
+            <input name="father" autocomplete="off" inputmode="search" placeholder="Atesi">
+          </label>
+          <label>
+            <span>Amësia</span>
+            <input name="mother" autocomplete="off" inputmode="search" placeholder="Amesi">
+          </label>
+          <label>
+            <span>Datëlindja</span>
+            <input name="birth" type="date">
+          </label>
+          <div class="form-actions">
+            <button class="primary-button" id="searchButton" type="submit">Kërko</button>
+            <button class="secondary-button" id="clearButton" type="button">Pastro</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="workspace">
+        <section class="results-panel" aria-label="Rezultatet e kërkimit">
+          <div class="panel-head">
+            <div>
+              <h2>Rezultatet</h2>
+              <p id="resultMeta">Gati</p>
+            </div>
+            <span id="routeMeta" class="route-chip"></span>
+          </div>
+          <div id="results" class="results-empty">Gjenero të dhënat, pastaj kërko.</div>
+        </section>
+
+        <aside class="family-panel" aria-label="Detajet e familjes">
+          <div class="panel-head">
+            <div>
+              <h2>Familja</h2>
+              <p id="familyMeta">Zgjidh një person</p>
+            </div>
+          </div>
+          <div id="family" class="family-empty">Nuk është zgjedhur asnjë familje.</div>
+        </aside>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js?v=5"></script>
+  </body>
+</html>
